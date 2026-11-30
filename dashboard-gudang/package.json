@@ -1,0 +1,10 @@
+{
+  "name": "warehouse-control-tower-aabn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Warehouse Control Tower & Decision-Support Dashboard — PT Andalan Alat Berat Nusantara (Tauri v2 + Rust)",
+  "scripts": {
+    "dev": "cargo run --manifest-path src-tauri/Cargo.toml",
+    "build": "cargo build --release --manifest-path src-tauri/Cargo.toml"
+  }
+}

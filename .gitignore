@@ -1,0 +1,11 @@
+# Rust / Tauri build artifacts (huge, rebuilt via cargo build)
+dashboard-gudang/src-tauri/target/
+target/
+
+# Node / OS / Excel temp lock files
+node_modules/
+~$*.xlsx
+~$*.xls
+*.tmp
+.DS_Store
+Thumbs.db
