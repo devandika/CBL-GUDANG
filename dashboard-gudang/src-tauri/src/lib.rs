@@ -1,6 +1,7 @@
 pub mod advisor;
 pub mod analytics;
 pub mod excel_loader;
+pub mod vsm_calendar;
 
 use advisor::{build_item_360, search_across_datasets, Item360Payload, SearchHit};
 use analytics::{run_analytics, DashboardPayload, SimParams};
@@ -96,6 +97,14 @@ mod tests {
 
         let shared_adv = build_item_360(&store, &dash, "ITM-0108").unwrap();
         assert!(shared_adv.is_shared);
+        assert!(!epq_adv.curve_q.is_empty());
+
+        assert_eq!(dash.wms_pillars.len(), 4);
+        assert!(!dash.vsm_streams.is_empty());
+        assert!(!dash.wc_loads.is_empty());
+        assert!(!dash.calendar_events.is_empty());
+        let has_bom_cal = dash.calendar_events.iter().any(|e| !e.bom_schedule.is_empty());
+        assert!(has_bom_cal, "Calendar must include multi-level BOM component schedules");
 
         let hits = search_across_datasets(&store, "Turbo");
         assert!(!hits.is_empty());

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Warehouse Control Tower — AABN</title>
+  <title>Warehouse Control Tower — PT Andalan Alat Berat Nusantara</title>
   <link rel="stylesheet" href="vendor/basecoat.cdn.min.css" />
   <link rel="stylesheet" href="styles.css" />
   <script src="vendor/chart.umd.min.js"></script>
@@ -11,64 +11,66 @@
 </head>
 <body>
   <div class="app-shell" id="appShell">
-    <!-- COLLAPSIBLE SIDEBAR (208px ↔ 60px Icon Rail) -->
+    <!-- COLLAPSIBLE SIDEBAR (208px ↔ 60px Icon Rail, fixed x=12 logo & x=21 icons) -->
     <aside class="nav-rail" id="navRail" aria-label="Navigasi Utama">
       <div class="rail-brand">
-        <div class="brand-mark" aria-hidden="true">AA</div>
-        <div class="rail-label">
+        <button class="brand-slot" id="btnBrandToggle" data-rail-tip="Buka Menu (Ctrl+B)" aria-label="Buka atau tutup menu samping">
+          <span class="brand-mark" aria-hidden="true">AA</span>
+          <svg class="brand-expand-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="rail-label brand-text">
           <div class="brand-name">Control Tower</div>
           <div class="brand-sub">AABN · 2027</div>
         </div>
+        <button class="rail-collapse-btn" id="btnRailCollapse" title="Tutup Menu (Ctrl+B)" aria-label="Tutup menu samping">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
       </div>
 
       <nav class="rail-nav" id="mainNav">
-        <button class="rail-item active" data-view="tower" data-tooltip="Ringkasan">
+        <button class="rail-item active" data-view="tower" data-rail-tip="Ringkasan &amp; WMS">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
           <span class="rail-label">Ringkasan</span>
         </button>
 
-        <button class="rail-item" data-view="catalog" data-tooltip="Stok &amp; Lot">
+        <button class="rail-item" data-view="calendar" data-rail-tip="Kalender Order &amp; BOM">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          <span class="rail-label">Kalender Order</span>
+        </button>
+
+        <button class="rail-item" data-view="catalog" data-rail-tip="Stok &amp; Metode Lot">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
           <span class="rail-label">Stok &amp; Lot</span>
         </button>
 
-        <button class="rail-item" data-view="fleet" data-tooltip="Armada">
+        <button class="rail-item" data-view="fleet" data-rail-tip="Armada &amp; Peramalan">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
           <span class="rail-label">Armada</span>
         </button>
 
-        <button class="rail-item" data-view="mrp" data-tooltip="MRP &amp; CRC">
+        <button class="rail-item" data-view="mrp" data-rail-tip="MRP 26W &amp; CRC">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
           <span class="rail-label">MRP &amp; CRC</span>
         </button>
 
-        <button class="rail-item" data-view="logistics" data-tooltip="Simulasi">
+        <button class="rail-item" data-view="logistics" data-rail-tip="VSM, Lean &amp; Simulasi">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><circle cx="12" cy="4" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="14" cy="20" r="2"/></svg>
-          <span class="rail-label">Simulasi</span>
+          <span class="rail-label">VSM &amp; Simulasi</span>
         </button>
 
         <div class="rail-divider" role="separator"></div>
 
-        <button class="rail-item" data-view="explorer" data-tooltip="Dataset (DS00–19)">
+        <button class="rail-item" data-view="explorer" data-rail-tip="Dataset (DS00–19)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
           <span class="rail-label">Dataset</span>
         </button>
       </nav>
-
-      <div class="rail-foot">
-        <button class="rail-item rail-collapse-btn" id="btnRailCollapse" data-tooltip="Buka / Tutup Menu (Ctrl+B)" aria-label="Buka atau tutup menu samping">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-      </div>
     </aside>
 
     <!-- MAIN CONTENT WORKSPACE -->
     <div class="main-wrap">
+      <!-- BORDERLESS SURFACE-FLOW TOPBAR -->
       <header class="topbar">
-        <button id="btnToggleSidebar" class="btn" data-variant="ghost" data-size="icon" title="Buka/Tutup Menu (Ctrl+B)" aria-label="Toggle Menu Samping">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
-        </button>
-
         <div class="omnisearch-wrap">
           <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input
@@ -83,10 +85,12 @@
         </div>
 
         <div class="topbar-actions">
-          <button id="btnParamChip" class="btn" data-variant="outline" data-size="sm" title="Klik untuk ubah parameter simulasi">
+          <button id="btnParamChip" class="btn" data-variant="ghost" data-size="sm" title="Klik untuk ubah parameter simulasi">
             <span class="status-dot"></span>
-            <span id="topParamLabel">SL 98/95/90%</span>
+            <span id="topParamLabel">SL 98/95/90% · 3/3</span>
           </button>
+
+          <span class="top-sep" aria-hidden="true"></span>
 
           <select id="globalLocFilter" class="select top-select" aria-label="Filter Lokasi">
             <option value="ALL">Semua Lokasi</option>
@@ -111,84 +115,151 @@
       </header>
 
       <main class="content-area">
-        <!-- ==================== VIEW 1: RINGKASAN ==================== -->
+        <!-- ==================== VIEW 1: RINGKASAN & WMS (SURFACE-FLOW) ==================== -->
         <section id="view-tower" class="view-page active">
-          <div class="bento-hero" id="towerHero"></div>
+          <div class="editorial-hero" id="towerHero"></div>
 
-          <div class="section-row">
-            <h2 class="section-title">Jaringan 5 Gudang</h2>
-            <span class="muted-hint">Klik cabang untuk filter cepat</span>
-          </div>
-          <div class="loc-strip" id="locCardsGrid"></div>
+          <!-- Open Horizontal 4-Pillar WMS Stepper -->
+          <div class="wms-stepper" id="wmsStepper"></div>
 
-          <div class="grid-2col">
-            <article class="card" data-size="sm">
-              <header>
-                <h3>Biaya Persediaan &amp; Safety Stock</h3>
-                <span class="badge" data-variant="secondary">Live</span>
-              </header>
-              <section>
-                <div class="chart-box"><canvas id="chartTowerLoc"></canvas></div>
-              </section>
-            </article>
+          <!-- Unified Segmented 5-Warehouse Bar -->
+          <div class="loc-seg-bar" id="locCardsGrid"></div>
 
-            <article class="card" data-size="sm">
-              <header>
-                <h3>Matriks ABC × VED</h3>
-                <span class="badge" data-variant="outline">272 Pasangan</span>
-              </header>
-              <section>
-                <div id="abcVedMatrixWrap"></div>
-              </section>
-            </article>
-          </div>
-
-          <article class="card" data-size="sm">
-            <header>
-              <h3>Stok di Bawah ROP (Prioritas Vital)</h3>
-              <button class="btn card-action" data-variant="outline" data-size="sm" onclick="switchView('catalog')">Semua Katalog ›</button>
-            </header>
-            <section class="flush-table">
-              <div class="table-container">
-                <table class="table" id="towerUrgentTable">
-                  <thead>
-                    <tr>
-                      <th>Lokasi</th>
-                      <th>Item</th>
-                      <th>Nama Suku Cadang</th>
-                      <th>Alat</th>
-                      <th>ABC-VED</th>
-                      <th class="tr">Stok</th>
-                      <th>Rak / Bin</th>
-                      <th class="tr">ROP</th>
-                      <th class="tr">Lot</th>
-                      <th>Rekomendasi</th>
-                    </tr>
-                  </thead>
-                  <tbody></tbody>
-                </table>
+          <!-- Open Split Analytics (1px center divider, zero outer card boxes) -->
+          <div class="open-split">
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">Biaya Persediaan vs Safety Stock Cabang</h2>
+                <span class="badge badge-ok">Live DS13</span>
               </div>
-            </section>
-          </article>
+              <div class="chart-box"><canvas id="chartTowerLoc"></canvas></div>
+            </div>
+
+            <div class="v-hairline" aria-hidden="true"></div>
+
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">Distribusi Klasifikasi ABC × VED</h2>
+                <span class="muted-hint">Klik sel untuk filter katalog</span>
+              </div>
+              <div id="abcVedMatrixWrap"></div>
+            </div>
+          </div>
+
+          <div class="h-hairline"></div>
+
+          <!-- Flush Ledger Urgent Action Table -->
+          <div class="ledger-block">
+            <div class="pane-hdr">
+              <h2 class="pane-title">Prioritas Tindakan Mendesak: Stok ≤ ROP (Vital)</h2>
+              <button class="btn" data-variant="ghost" data-size="sm" onclick="switchView('catalog')">Semua 272 Baris ›</button>
+            </div>
+            <div class="table-container">
+              <table class="table ledger-table" id="towerUrgentTable">
+                <thead>
+                  <tr>
+                    <th>Lokasi</th>
+                    <th>Item ID</th>
+                    <th>Nama Suku Cadang</th>
+                    <th>Alat</th>
+                    <th>ABC-VED</th>
+                    <th class="tr">Stok / Bin</th>
+                    <th class="tr">ROP</th>
+                    <th class="tr">Lot Q* · Siklus t₀</th>
+                    <th>Metode Optimal</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
         </section>
 
-        <!-- ==================== VIEW 2: STOK & LOT ==================== -->
-        <section id="view-catalog" class="view-page">
-          <div class="bento-hero" id="catalogHero"></div>
+        <!-- ==================== VIEW 2: KALENDER PEMESANAN & POHON BOM ==================== -->
+        <section id="view-calendar" class="view-page">
+          <div class="cal-top-bar">
+            <div class="cal-title-wrap">
+              <h1 class="cal-month-h1" id="calMonthTitle">Januari 2027</h1>
+              <span class="muted-hint">Arahkan kursor ke tanggal untuk detail barang &amp; pohon pesan komponen BOM (Klik sel untuk kunci/pin)</span>
+            </div>
 
-          <article class="card" data-size="sm">
-            <header class="advisor-bar">
-              <h3>Komparator Metode Lot (EOQ · EPQ · Diskon · MRP)</h3>
-              <div class="inline-controls">
-                <select id="quickAdvisorSelect" class="select advisor-select" aria-label="Pilih Item Analisa"></select>
-                <button class="btn" data-variant="primary" data-size="sm" id="btnOpenFull360">Detail 360° ›</button>
+            <div class="inline-controls">
+              <select id="calTypeFilter" class="select filter-select" aria-label="Filter Jenis Order">
+                <option value="ALL">Semua Order</option>
+                <option value="WO_CRC">WO Rakit CRC</option>
+                <option value="PO_BUY">PO Komponen</option>
+                <option value="EPQ_WC05">Batch EPQ WC05</option>
+                <option value="ROP_CABANG">ROP Cabang</option>
+                <option value="PAST_DUE">Past Due Expedite</option>
+                <option value="ETA_DS19">ETA Inbound DS19</option>
+              </select>
+
+              <div class="month-nav-pill">
+                <button class="btn" data-variant="ghost" data-size="icon-sm" id="btnCalPrev" title="Bulan Sebelumnya" aria-label="Bulan Sebelumnya">‹</button>
+                <select id="calMonthSelect" class="select cal-month-select" aria-label="Pilih Bulan">
+                  <option value="1">Januari 2027</option>
+                  <option value="2">Februari 2027</option>
+                  <option value="3">Maret 2027</option>
+                  <option value="4">April 2027</option>
+                  <option value="5">Mei 2027</option>
+                  <option value="6">Juni 2027</option>
+                </select>
+                <button class="btn" data-variant="ghost" data-size="icon-sm" id="btnCalNext" title="Bulan Berikutnya" aria-label="Bulan Berikutnya">›</button>
               </div>
-            </header>
-            <section class="flush-table" id="inlineAdvisorBox"></section>
-          </article>
+            </div>
+          </div>
 
-          <article class="card" data-size="sm">
-            <header class="toolbar-hdr">
+          <div class="cal-legend-row" id="calLegendRow"></div>
+
+          <div class="cal-layout">
+            <!-- Seamless 1px Hairline Calendar Surface -->
+            <div class="cal-surface">
+              <div class="cal-dow-row">
+                <div>SENIN</div><div>SELASA</div><div>RABU</div><div>KAMIS</div><div>JUMAT</div><div>SABTU</div><div>MINGGU</div>
+              </div>
+              <div class="cal-grid" id="calendarGrid"></div>
+            </div>
+
+            <!-- Open Right Agenda Timeline -->
+            <div class="cal-agenda-pane">
+              <h2 class="pane-title"> Sorotan Jadwal Bulan Ini</h2>
+              <div class="agenda-timeline" id="calAgendaList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: STOK, ANALISA LOT & KURVA EOQ ==================== -->
+        <section id="view-catalog" class="view-page">
+          <div class="editorial-hero" id="catalogHero"></div>
+
+          <div class="open-split">
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">Komparator Metode Ukuran Lot</h2>
+                <div class="inline-controls">
+                  <select id="quickAdvisorSelect" class="select advisor-select" aria-label="Pilih Item Analisa"></select>
+                  <button class="btn" data-variant="primary" data-size="sm" id="btnOpenFull360">Detail ›</button>
+                </div>
+              </div>
+              <div id="inlineAdvisorBox"></div>
+            </div>
+
+            <div class="v-hairline" aria-hidden="true"></div>
+
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title" id="eoqCurveTitle">Kurva Trade-Off Biaya Lot (Q*)</h2>
+                <span class="badge badge-ok" id="eoqCurveBadge">Minimum Q*</span>
+              </div>
+              <div class="chart-box"><canvas id="chartEoqCurve"></canvas></div>
+            </div>
+          </div>
+
+          <div class="h-hairline"></div>
+
+          <!-- Flush Ledger Catalog (272 rows + Frekuensi N & Siklus t0) -->
+          <div class="ledger-block">
+            <div class="toolbar-row">
               <div class="filter-toolbar">
                 <input type="text" id="catSearch" class="input filter-input" placeholder="Filter item / nama / bin..." />
                 <select id="catKategori" class="select filter-select"><option value="ALL">Semua Kategori</option></select>
@@ -211,385 +282,415 @@
                 </select>
               </div>
               <span id="catCountBadge" class="badge" data-variant="secondary">272 baris</span>
-            </header>
+            </div>
 
-            <section class="flush-table">
-              <div class="table-container tall-scroll">
-                <table class="table" id="catalogTable">
+            <div class="table-container tall-scroll">
+              <table class="table ledger-table" id="catalogTable">
+                <thead>
+                  <tr>
+                    <th>Lok</th>
+                    <th>Item</th>
+                    <th>Nama Barang</th>
+                    <th>Alat</th>
+                    <th>ABC-VED</th>
+                    <th class="tr">D 2027</th>
+                    <th class="tr">EOQ Q*</th>
+                    <th class="tr">Frek N/thn</th>
+                    <th class="tr">Siklus t₀</th>
+                    <th class="tr">SS / ROP</th>
+                    <th class="tr">Stok (Bin)</th>
+                    <th>Status</th>
+                    <th>Metode</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="h-hairline"></div>
+
+          <div class="open-split">
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">EPQ vs EOQ · Hose Assy WC05 (Lengkap I_max &amp; t_prod)</h2>
+                <span class="badge badge-warn">P &gt; d</span>
+              </div>
+              <div class="table-container">
+                <table class="table ledger-table" id="epqTable">
                   <thead>
                     <tr>
-                      <th>Lok</th>
-                      <th>Item</th>
-                      <th>Nama Barang</th>
-                      <th>Alat</th>
-                      <th>ABC-VED</th>
-                      <th>Pasok</th>
-                      <th class="tr">D 2027</th>
-                      <th class="tr">Landed</th>
-                      <th class="tr">LT</th>
-                      <th class="tr">EOQ</th>
-                      <th class="tr">SS</th>
-                      <th class="tr">ROP</th>
-                      <th class="tr">Stok (Bin)</th>
-                      <th>Status</th>
-                      <th>Metode</th>
+                      <th>Item</th><th>Nama</th><th class="tr">EPQ*</th><th class="tr">I_max</th><th class="tr">t_prod</th><th class="tr">t_siklus</th><th class="tr">Setup+Simpan</th>
                     </tr>
                   </thead>
                   <tbody></tbody>
                 </table>
               </div>
-            </section>
-          </article>
+            </div>
 
-          <div class="grid-2col">
-            <article class="card" data-size="sm">
-              <header>
-                <h3>EPQ vs EOQ · Hose Assy (WC05)</h3>
-                <span class="badge badge-warn">P &gt; d</span>
-              </header>
-              <section class="flush-table">
-                <div class="table-container">
-                  <table class="table" id="epqTable">
-                    <thead>
-                      <tr>
-                        <th>Item</th><th>Nama</th><th class="tr">D/thn</th><th class="tr">d / P</th><th class="tr">EPQ*</th><th class="tr">EOQ</th><th class="tr">Biaya/Thn</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-              </section>
-            </article>
+            <div class="v-hairline" aria-hidden="true"></div>
 
-            <article class="card" data-size="sm">
-              <header>
-                <h3>12 Item Diskon Kuantitas (DS14)</h3>
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">12 Item Diskon Kuantitas (DS14)</h2>
                 <span class="badge badge-ok" id="discTotalBadge">Hemat Rp 18,08 M</span>
-              </header>
-              <section class="flush-table">
-                <div class="table-container mid-scroll">
-                  <table class="table" id="discountTable">
-                    <thead>
-                      <tr>
-                        <th>Item</th><th>Nama</th><th class="tr">D 27</th><th class="tr">EOQ T1</th><th class="tr">Q* Opt</th><th class="tr">Hemat/Thn</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-              </section>
-            </article>
+              </div>
+              <div class="table-container mid-scroll">
+                <table class="table ledger-table" id="discountTable">
+                  <thead>
+                    <tr>
+                      <th>Item</th><th>Nama</th><th class="tr">D 27</th><th class="tr">EOQ T1</th><th class="tr">Q* Opt</th><th class="tr">Hemat/Thn</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </section>
 
-        <!-- ==================== VIEW 3: ARMADA ==================== -->
+        <!-- ==================== VIEW 4: ARMADA & PERAMALAN ==================== -->
         <section id="view-fleet" class="view-page">
-          <div class="bento-hero" id="fleetHero"></div>
+          <div class="editorial-hero" id="fleetHero"></div>
 
-          <div class="grid-2col">
-            <article class="card" data-size="sm">
-              <header>
-                <h3>Tren Musiman 2025–2027</h3>
+          <div class="open-split">
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">Tren Musiman Pemakaian 2025–2027</h2>
                 <span class="badge" data-variant="secondary">DS04 × DS17</span>
-              </header>
-              <section><div class="chart-box"><canvas id="chartMonthlyTrend"></canvas></div></section>
-            </article>
+              </div>
+              <div class="chart-box"><canvas id="chartMonthlyTrend"></canvas></div>
+            </div>
 
-            <article class="card" data-size="sm">
-              <header>
-                <h3>Pergeseran Permintaan per Cabang</h3>
+            <div class="v-hairline" aria-hidden="true"></div>
+
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">Pergeseran Permintaan per Cabang</h2>
                 <span class="badge" data-variant="outline">2026 vs 2027</span>
-              </header>
-              <section><div class="chart-box"><canvas id="chartBranchForecast"></canvas></div></section>
-            </article>
+              </div>
+              <div class="chart-box"><canvas id="chartBranchForecast"></canvas></div>
+            </div>
           </div>
 
-          <div class="grid-2col">
-            <article class="card" data-size="sm">
-              <header>
-                <h3>Akurasi Ramalan per Item</h3>
-                <input type="text" id="fcSearch" class="input filter-input" placeholder="Cari item..." />
-              </header>
-              <section class="flush-table">
-                <div class="table-container mid-scroll">
-                  <table class="table" id="forecastTable">
-                    <thead>
-                      <tr>
-                        <th>Lok</th><th>Item</th><th>Nama</th><th class="tr">Akt 26</th><th class="tr">Rasio</th><th class="tr">Fc 27</th><th class="tr">MA3/MA6</th><th>Metode</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-              </section>
-            </article>
+          <div class="h-hairline"></div>
 
-            <article class="card" data-size="sm">
-              <header>
-                <h3>Penempatan 116 Unit Armada (DS03)</h3>
+          <div class="open-split">
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">Evaluasi Akurasi Ramalan per Barang</h2>
+                <input type="text" id="fcSearch" class="input filter-input" placeholder="Cari item..." />
+              </div>
+              <div class="table-container mid-scroll">
+                <table class="table ledger-table" id="forecastTable">
+                  <thead>
+                    <tr>
+                      <th>Lok</th><th>Item</th><th>Nama</th><th class="tr">Akt 26</th><th class="tr">Rasio</th><th class="tr">Fc 27</th><th class="tr">MA3/MA6</th><th>Metode</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="v-hairline" aria-hidden="true"></div>
+
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">Penempatan &amp; Mutasi 116 Unit Armada (DS03)</h2>
                 <input type="text" id="unitSearch" class="input filter-input" placeholder="Cari lambung / cabang..." />
-              </header>
-              <section class="flush-table">
-                <div class="table-container mid-scroll">
-                  <table class="table" id="fleetTable">
-                    <thead>
-                      <tr>
-                        <th>Lambung</th><th>Alat</th><th>Cabang</th><th>Mulai</th><th>Selesai</th><th class="tr">Thn</th><th class="tr">HM</th><th>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-              </section>
-            </article>
+              </div>
+              <div class="table-container mid-scroll">
+                <table class="table ledger-table" id="fleetTable">
+                  <thead>
+                    <tr>
+                      <th>Lambung</th><th>Alat</th><th>Cabang</th><th>Mulai</th><th>Selesai</th><th class="tr">Thn</th><th class="tr">HM</th><th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </section>
 
-        <!-- ==================== VIEW 4: MRP & CRC ==================== -->
+        <!-- ==================== VIEW 5: MRP 26 MINGGU & PERAKITAN CRC ==================== -->
         <section id="view-mrp" class="view-page">
-          <div class="bento-hero" id="mrpHero"></div>
+          <div class="editorial-hero" id="mrpHero"></div>
 
-          <div class="grid-2col">
-            <article class="card" data-size="sm">
-              <header>
-                <h3>Rilis Pesanan W1–W26 (WO vs PO)</h3>
+          <div class="open-split">
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">Rilis Pesanan Mingguan W1–W26 (WO vs PO)</h2>
                 <span class="badge" data-variant="secondary">Jan–Jun 2027</span>
-              </header>
-              <section><div class="chart-box"><canvas id="chartMrpWeekly"></canvas></div></section>
-            </article>
+              </div>
+              <div class="chart-box"><canvas id="chartMrpWeekly"></canvas></div>
+            </div>
 
-            <article class="card" data-size="sm">
-              <header>
-                <h3>Komponen Past Due (Expedite W1)</h3>
+            <div class="v-hairline" aria-hidden="true"></div>
+
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">Komponen Past Due (Wajib Expedite W1)</h2>
                 <span class="badge" data-variant="destructive" id="pastDueBadge">18 Item</span>
-              </header>
-              <section class="flush-table">
-                <div class="table-container mid-scroll">
-                  <table class="table" id="pastDueTable">
-                    <thead>
-                      <tr>
-                        <th>Item</th><th>Nama</th><th>LLC</th><th>M/B</th><th class="tr">LT</th><th class="tr">Past Due</th><th>Aksi</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-              </section>
-            </article>
+              </div>
+              <div class="table-container mid-scroll">
+                <table class="table ledger-table" id="pastDueTable">
+                  <thead>
+                    <tr>
+                      <th>Item</th><th>Nama</th><th>LLC</th><th>M/B</th><th class="tr">LT</th><th class="tr">Past Due</th><th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
-          <article class="card" data-size="sm">
-            <header class="advisor-bar">
-              <h3>Jadwal MRP 26 Minggu (W1–W26)</h3>
+          <div class="h-hairline"></div>
+
+          <!-- Standard 6-Row Lecture MRP Matrix -->
+          <div class="ledger-block">
+            <div class="pane-hdr">
+              <h2 class="pane-title">Matriks Standar MRP 6 Baris (W1–W26)</h2>
               <div class="inline-controls">
                 <select id="mrpItemSelect" class="select advisor-select" aria-label="Pilih Item MRP"></select>
-                <button class="btn" data-variant="outline" data-size="sm" id="btnMrpOpen360">Detail 360° ›</button>
+                <button class="btn" data-variant="outline" data-size="sm" id="btnMrpOpen360">Detail ›</button>
               </div>
-            </header>
-            <section class="flush-table">
-              <div id="mrpSingleGridWrap" class="table-container"></div>
-            </section>
-          </article>
+            </div>
+            <div id="mrpSingleGridWrap" class="table-container"></div>
+          </div>
 
-          <div class="grid-2col">
-            <article class="card" data-size="sm">
-              <header>
-                <h3>32 Pesanan Terbuka (DS19)</h3>
+          <div class="h-hairline"></div>
+
+          <div class="open-split">
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">32 Pesanan Terbuka Inbound (DS19)</h2>
                 <select id="openOrderFilter" class="select filter-select">
                   <option value="ALL">Semua (32)</option><option value="PO">PO</option><option value="WO">WO</option><option value="TO">TO</option>
                 </select>
-              </header>
-              <section class="flush-table">
-                <div class="table-container mid-scroll">
-                  <table class="table" id="openOrdersTable">
-                    <thead>
-                      <tr>
-                        <th>Order</th><th>Jenis</th><th>Item</th><th>Tujuan</th><th class="tr">Qty</th><th>ETA</th><th>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-              </section>
-            </article>
-
-            <article class="card" data-size="sm">
-              <header>
-                <h3>9 Work Center CRC &amp; Cabang (DS08)</h3>
-              </header>
-              <section class="flush-table">
-                <div class="table-container mid-scroll">
-                  <table class="table" id="wcTable">
-                    <thead>
-                      <tr>
-                        <th>WC</th><th>Nama</th><th>Lok</th><th class="tr">Kapasitas</th><th class="tr">Setup</th><th class="tr">TK/Jam</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-              </section>
-            </article>
-          </div>
-        </section>
-
-        <!-- ==================== VIEW 5: SIMULASI ==================== -->
-        <section id="view-logistics" class="view-page">
-          <div class="bento-hero" id="costHero"></div>
-
-          <article class="card" data-size="sm">
-            <header>
-              <h3>Simulator Parameter &amp; Kebijakan (Real-Time)</h3>
-              <button class="btn" data-variant="outline" data-size="sm" id="btnResetSim">Reset Standar</button>
-            </header>
-            <section>
-              <div class="sim-controls-grid">
-                <div class="sim-sliders">
-                  <div class="slider-group">
-                    <div class="slider-lbl"><span>Service Level Vital (V)</span><strong class="tnum" id="lblSlV">98.0%</strong></div>
-                    <input type="range" class="input" id="rngSlV" min="0.90" max="0.999" step="0.005" value="0.98" />
-                  </div>
-                  <div class="slider-group">
-                    <div class="slider-lbl"><span>Service Level Essential (E)</span><strong class="tnum" id="lblSlE">95.0%</strong></div>
-                    <input type="range" class="input" id="rngSlE" min="0.85" max="0.99" step="0.005" value="0.95" />
-                  </div>
-                  <div class="slider-group">
-                    <div class="slider-lbl"><span>Service Level Desirable (D)</span><strong class="tnum" id="lblSlD">90.0%</strong></div>
-                    <input type="range" class="input" id="rngSlD" min="0.80" max="0.98" step="0.01" value="0.90" />
-                  </div>
-                  <div class="slider-group">
-                    <div class="slider-lbl"><span>Pengali Biaya Simpan</span><strong class="tnum" id="lblHoldM">100%</strong></div>
-                    <input type="range" class="input" id="rngHoldM" min="0.60" max="1.60" step="0.05" value="1.00" />
-                  </div>
-                  <div class="slider-group">
-                    <div class="slider-lbl"><span>Pengali Biaya Pesan/Setup</span><strong class="tnum" id="lblOrdM">100%</strong></div>
-                    <input type="range" class="input" id="rngOrdM" min="0.60" max="1.60" step="0.05" value="1.00" />
-                  </div>
-                </div>
-
-                <div class="sim-toggles">
-                  <label class="switch-row">
-                    <div>
-                      <div class="switch-title">Impor Langsung Regional (LN20/21)</div>
-                      <div class="switch-sub">Ban OTR langsung Balikpapan &amp; Sorong</div>
-                    </div>
-                    <input type="checkbox" role="switch" class="input" id="chkDirectImport" checked />
-                  </label>
-                  <label class="switch-row">
-                    <div>
-                      <div class="switch-title">SOP Kargo Udara Vital (LN22–26)</div>
-                      <div class="switch-sub">Cegah downtime alat saat stok darurat</div>
-                    </div>
-                    <input type="checkbox" role="switch" class="input" id="chkAirExpedite" checked />
-                  </label>
-                  <label class="switch-row">
-                    <div>
-                      <div class="switch-title">Konsolidasi Diskon DS14 (Tier 3)</div>
-                      <div class="switch-sub">Gabungkan volume 12 item utama</div>
-                    </div>
-                    <input type="checkbox" role="switch" class="input" id="chkConsolidation" checked />
-                  </label>
-                </div>
               </div>
-            </section>
-          </article>
-
-          <div class="grid-2col">
-            <article class="card" data-size="sm">
-              <header><h3>Eksisting vs Simulasi Aktif</h3></header>
-              <section><div class="chart-box"><canvas id="chartCostSim"></canvas></div></section>
-            </article>
-
-            <article class="card" data-size="sm">
-              <header>
-                <h3>Ringkasan Keputusan Direksi</h3>
-                <span class="badge badge-ok">Otomatis</span>
-              </header>
-              <section><div id="memoSummaryBox" class="decision-list"></div></section>
-            </article>
-          </div>
-
-          <article class="card" data-size="sm">
-            <header><h3>9 Skenario Biaya Strategis</h3></header>
-            <section class="flush-table">
-              <div class="table-container">
-                <table class="table" id="costCasesTable">
+              <div class="table-container mid-scroll">
+                <table class="table ledger-table" id="openOrdersTable">
                   <thead>
                     <tr>
-                      <th>Kelompok</th><th>Lok</th><th>Item</th><th>Skenario</th><th class="tr">Eksisting</th><th class="tr">Simulasi</th><th class="tr">Hemat</th><th>Analisa</th>
+                      <th>Order</th><th>Jenis</th><th>Item</th><th>Tujuan</th><th class="tr">Qty</th><th>ETA</th><th>Status</th>
                     </tr>
                   </thead>
                   <tbody></tbody>
                 </table>
               </div>
-            </section>
-          </article>
+            </div>
 
-          <div class="grid-2col">
-            <article class="card" data-size="sm">
-              <header><h3>26 Rute Pengiriman (DS11)</h3></header>
-              <section class="flush-table">
-                <div class="table-container mid-scroll">
-                  <table class="table" id="lanesTable">
-                    <thead>
-                      <tr>
-                        <th>Lane</th><th>Rute</th><th>Moda</th><th class="tr">Hari</th><th class="tr">Tetap</th><th class="tr">/kg</th><th>Jenis</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-              </section>
-            </article>
+            <div class="v-hairline" aria-hidden="true"></div>
 
-            <article class="card" data-size="sm">
-              <header><h3>10 Pemasok Utama (DS10)</h3></header>
-              <section class="flush-table">
-                <div class="table-container mid-scroll">
-                  <table class="table" id="suppliersTable">
-                    <thead>
-                      <tr>
-                        <th>ID</th><th>Supplier</th><th>Lokasi</th><th>Tipe</th><th class="tr">Var LT</th><th>Incoterm</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-              </section>
-            </article>
+            <div class="open-pane">
+              <div class="pane-hdr">
+                <h2 class="pane-title">9 Work Center CRC &amp; Cabang (DS08)</h2>
+              </div>
+              <div class="table-container mid-scroll">
+                <table class="table ledger-table" id="wcTable">
+                  <thead>
+                    <tr>
+                      <th>WC</th><th>Nama</th><th>Lok</th><th class="tr">Kapasitas</th><th class="tr">Setup</th><th class="tr">TK/Jam</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </section>
 
-        <!-- ==================== VIEW 6: DATASET ==================== -->
-        <section id="view-explorer" class="view-page">
-          <div class="section-row">
-            <h1 class="page-h1">Dataset Excel (DS00–DS19)</h1>
-            <span class="badge" data-variant="outline" id="dataDirBadge">20 File</span>
+        <!-- ==================== VIEW 6: VSM, LEAN & SIMULASI BIAYA (HYBRID DOCK) ==================== -->
+        <section id="view-logistics" class="view-page">
+          <div class="editorial-hero" id="costHero"></div>
+
+          <!-- Hybrid Surface-Flow: Left = Open VSM & Takt Time Flow; Right = Single Elevated Tactile Control Dock -->
+          <div class="vsm-dock-layout">
+            <div class="vsm-open-col">
+              <div class="pane-hdr">
+                <h2 class="pane-title">Value Stream Mapping: VA vs NVA Lead Time &amp; PCE %</h2>
+                <span class="badge badge-ok">Current vs Future State</span>
+              </div>
+              <div id="vsmStreamsWrap" class="vsm-streams-list"></div>
+
+              <div class="h-hairline" style="margin:18px 0;"></div>
+
+              <div class="pane-hdr">
+                <h2 class="pane-title">Beban Takt Time vs Cycle Time Work Center (DS08 × DS09)</h2>
+                <span class="muted-hint">Deteksi bottleneck (Muri &amp; Waiting)</span>
+              </div>
+              <div id="wcTaktWrap" class="takt-list"></div>
+
+              <div class="h-hairline" style="margin:18px 0;"></div>
+
+              <div class="pane-hdr">
+                <h2 class="pane-title">Identifikasi Pemborosan Utama (Lean Wastes / Muda)</h2>
+              </div>
+              <div id="leanWastesWrap" class="waste-grid"></div>
+            </div>
+
+            <!-- THE SINGLE ELEVATED CONTROL DOCK ON THIS SCREEN -->
+            <aside class="control-dock">
+              <div class="dock-hdr">
+                <h2>Control Dock · Parameter What-If</h2>
+                <button class="btn" data-variant="outline" data-size="sm" id="btnResetSim">Reset DS13</button>
+              </div>
+
+              <div class="dock-sliders">
+                <div class="slider-group">
+                  <div class="slider-lbl"><span>Service Level Vital (V)</span><strong class="tnum" id="lblSlV">98.0%</strong></div>
+                  <input type="range" class="input" id="rngSlV" min="0.90" max="0.999" step="0.005" value="0.98" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-lbl"><span>Service Level Essential (E)</span><strong class="tnum" id="lblSlE">95.0%</strong></div>
+                  <input type="range" class="input" id="rngSlE" min="0.85" max="0.99" step="0.005" value="0.95" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-lbl"><span>Service Level Desirable (D)</span><strong class="tnum" id="lblSlD">90.0%</strong></div>
+                  <input type="range" class="input" id="rngSlD" min="0.80" max="0.98" step="0.01" value="0.90" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-lbl"><span>Pengali Biaya Simpan</span><strong class="tnum" id="lblHoldM">100%</strong></div>
+                  <input type="range" class="input" id="rngHoldM" min="0.60" max="1.60" step="0.05" value="1.00" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-lbl"><span>Pengali Biaya Pesan / Setup</span><strong class="tnum" id="lblOrdM">100%</strong></div>
+                  <input type="range" class="input" id="rngOrdM" min="0.60" max="1.60" step="0.05" value="1.00" />
+                </div>
+              </div>
+
+              <div class="h-hairline"></div>
+
+              <div class="dock-switches">
+                <label class="dock-sw-row">
+                  <div class="sw-txt">
+                    <div class="switch-title">Impor Langsung Regional (LN20/21)</div>
+                    <div class="switch-sub">Ban OTR langsung Balikpapan &amp; Sorong</div>
+                  </div>
+                  <input type="checkbox" role="switch" class="input" id="chkDirectImport" checked />
+                </label>
+                <label class="dock-sw-row">
+                  <div class="sw-txt">
+                    <div class="switch-title">SOP Kargo Udara Vital (LN22–26)</div>
+                    <div class="switch-sub">Cegah kerugian downtime alat berat</div>
+                  </div>
+                  <input type="checkbox" role="switch" class="input" id="chkAirExpedite" checked />
+                </label>
+                <label class="dock-sw-row">
+                  <div class="sw-txt">
+                    <div class="switch-title">Konsolidasi Diskon DS14 (Tier 3)</div>
+                    <div class="switch-sub">Gabungkan volume 12 item utama</div>
+                  </div>
+                  <input type="checkbox" role="switch" class="input" id="chkConsolidation" checked />
+                </label>
+              </div>
+
+              <div class="h-hairline"></div>
+              <div id="memoSummaryBox" class="decision-list"></div>
+            </aside>
           </div>
 
-          <article class="card" data-size="sm">
-            <header class="toolbar-hdr">
-              <div class="filter-toolbar">
-                <select id="explorerSelect" class="select advisor-select" aria-label="Pilih Dataset"></select>
-                <input type="text" id="explorerSearch" class="input filter-input" style="min-width:240px;" placeholder="Cari di semua kolom..." />
+          <div class="h-hairline"></div>
+
+          <div class="open-split">
+            <div class="open-pane">
+              <div class="pane-hdr"><h2 class="pane-title">Eksisting vs Simulasi Aktif</h2></div>
+              <div class="chart-box"><canvas id="chartCostSim"></canvas></div>
+            </div>
+
+            <div class="v-hairline" aria-hidden="true"></div>
+
+            <div class="open-pane">
+              <div class="pane-hdr"><h2 class="pane-title">Ledger 9 Skenario Biaya Strategis (F5)</h2></div>
+              <div class="table-container mid-scroll">
+                <table class="table ledger-table" id="costCasesTable">
+                  <thead>
+                    <tr>
+                      <th>Kelompok</th><th>Lok</th><th>Item</th><th class="tr">Eksisting</th><th class="tr">Simulasi</th><th class="tr">Hemat</th><th>Analisa</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
               </div>
+            </div>
+          </div>
+
+          <div class="h-hairline"></div>
+
+          <div class="open-split">
+            <div class="open-pane">
+              <div class="pane-hdr"><h2 class="pane-title">26 Rute Pengiriman (DS11)</h2></div>
+              <div class="table-container mid-scroll">
+                <table class="table ledger-table" id="lanesTable">
+                  <thead>
+                    <tr>
+                      <th>Lane</th><th>Rute</th><th>Moda</th><th class="tr">Hari</th><th class="tr">Tetap</th><th class="tr">/kg</th><th>Jenis</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="v-hairline" aria-hidden="true"></div>
+
+            <div class="open-pane">
+              <div class="pane-hdr"><h2 class="pane-title">10 Pemasok Utama (DS10)</h2></div>
+              <div class="table-container mid-scroll">
+                <table class="table ledger-table" id="suppliersTable">
+                  <thead>
+                    <tr>
+                      <th>ID</th><th>Supplier</th><th>Lokasi</th><th>Tipe</th><th class="tr">Var LT</th><th>Incoterm</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 7: DATASET EXPLORER ==================== -->
+        <section id="view-explorer" class="view-page">
+          <div class="toolbar-row">
+            <div class="inline-controls">
+              <h1 class="page-h1">Dataset Excel (DS00–DS19)</h1>
+              <span class="badge" data-variant="outline" id="dataDirBadge">20 File</span>
+            </div>
+            <div class="filter-toolbar" style="justify-content:flex-end;">
+              <select id="explorerSelect" class="select advisor-select" aria-label="Pilih Dataset"></select>
+              <input type="text" id="explorerSearch" class="input filter-input" style="min-width:220px;" placeholder="Cari di semua kolom..." />
               <span id="explorerCountBadge" class="badge" data-variant="secondary">0 baris</span>
-            </header>
-            <section class="flush-table">
-              <div class="table-container tall-scroll" id="explorerTableWrap"></div>
-            </section>
-          </article>
+            </div>
+          </div>
+
+          <div class="table-container tall-scroll" id="explorerTableWrap"></div>
         </section>
       </main>
     </div>
   </div>
 
-  <!-- SLIDE-OVER SHEET: ITEM 360° -->
+  <!-- FLOATING HOVER / PIN POPOVER FOR CALENDAR BOM COMPONENT SCHEDULE -->
+  <aside id="calPopover" class="cal-popover hidden" role="dialog" aria-label="Detail Jadwal Tanggal">
+    <div class="cal-pop-hdr">
+      <div class="cal-pop-title-wrap">
+        <div class="cal-pop-date" id="calPopDate">18 Januari 2027</div>
+        <div class="cal-pop-sub" id="calPopSub">Arahkan kursor atau klik sel untuk kunci</div>
+      </div>
+      <button id="btnCloseCalPop" class="btn" data-variant="ghost" data-size="icon-sm" title="Tutup" aria-label="Tutup kartu tanggal">✕</button>
+    </div>
+    <div class="cal-pop-body" id="calPopBody"></div>
+  </aside>
+
+  <!-- SLIDE-OVER SHEET: DETAIL ITEM & DECISION ADVISOR -->
   <div id="drawerBackdrop" class="sheet-backdrop" aria-hidden="true"></div>
   <aside id="itemDrawer" class="item-sheet" role="dialog" aria-modal="true" aria-labelledby="drwTitle" aria-hidden="true">
     <div class="sheet-hdr">
-      <div>
-        <div class="sheet-kicker" id="drwKicker">ITEM 360°</div>
+      <div style="min-width:0;">
+        <div class="sheet-kicker" id="drwKicker">DETAIL ITEM</div>
         <h2 id="drwTitle">Memuat...</h2>
         <div id="drwBadges" class="sheet-badges"></div>
       </div>

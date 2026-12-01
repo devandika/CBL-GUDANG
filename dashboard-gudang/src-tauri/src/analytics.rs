@@ -1,4 +1,5 @@
 use crate::excel_loader::*;
+use crate::vsm_calendar::*;
 use chrono::{Datelike, Duration, NaiveDate};
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
@@ -117,6 +118,9 @@ pub struct PolicyRow {
     pub sigma_d_hari: f64,
     pub z_score: f64,
     pub eoq_qty: f64,
+    pub frekuensi_pesan_thn: f64,
+    pub siklus_pesan_hari: f64,
+    pub avg_cycle_stock: f64,
     pub safety_stock_qty: f64,
     pub rop_qty: f64,
     pub stok_awal: f64,
@@ -147,6 +151,9 @@ pub struct EpqComparison {
     pub tc_epq_rp: f64,
     pub tc_eoq_if_used_rp: f64,
     pub max_inv_epq: f64,
+    pub frekuensi_batch_thn: f64,
+    pub t_produksi_hari: f64,
+    pub t_siklus_hari: f64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -220,6 +227,7 @@ pub struct MrpItemSummary {
     pub sr: Vec<f64>,
     pub poh: Vec<f64>,
     pub nr: Vec<f64>,
+    pub por_receipt: Vec<f64>,
     pub por: Vec<f64>,
 }
 
@@ -281,6 +289,11 @@ pub struct DashboardPayload {
     pub suppliers: Vec<SupplierRow>,
     pub lanes: Vec<LaneRow>,
     pub cost_cases: Vec<CostDecisionCase>,
+    pub wms_pillars: Vec<WmsPillarCard>,
+    pub vsm_streams: Vec<VsmStreamRow>,
+    pub wc_loads: Vec<WorkCenterLoadRow>,
+    pub lean_wastes: Vec<LeanWasteItem>,
+    pub calendar_events: Vec<CalendarOrderEvent>,
     pub datasets_meta: Vec<DatasetMeta>,
 }
 
@@ -602,7 +615,11 @@ pub fn run_analytics(store: &DatasetStore, params: &SimParams) -> DashboardPaylo
         } else {
             ((2.0 * d_yr * s_eff) / (landed_u * h_eff)).sqrt().ceil()
         };
-        let d_day = d_yr / 365.0;
+        let hari_kerja = p_loc.hari_kerja_thn.max(1.0);
+        let d_day = d_yr / hari_kerja;
+        let frek_n = if eoq > 0.0 { (d_yr / eoq * 100.0).round() / 100.0 } else { 0.0 };
+        let siklus_t0 = if d_day > 0.0 && eoq > 0.0 { (eoq / d_day * 10.0).round() / 10.0 } else { 0.0 };
+        let avg_cyc = eoq / 2.0;
         let ss = if d_yr <= 0.0 {
             0.0
         } else {
@@ -659,6 +676,9 @@ pub fn run_analytics(store: &DatasetStore, params: &SimParams) -> DashboardPaylo
             sigma_d_hari: sig_d,
             z_score: z,
             eoq_qty: eoq,
+            frekuensi_pesan_thn: frek_n,
+            siklus_pesan_hari: siklus_t0,
+            avg_cycle_stock: avg_cyc,
             safety_stock_qty: ss,
             rop_qty: rop,
             stok_awal: stk0,
@@ -731,6 +751,9 @@ pub fn run_analytics(store: &DatasetStore, params: &SimParams) -> DashboardPaylo
                 tc_epq_rp: tc_epq,
                 tc_eoq_if_used_rp: tc_eoq_if,
                 max_inv_epq: epq * factor,
+                frekuensi_batch_thn: if epq > 0.0 { (d_tot / epq * 100.0).round() / 100.0 } else { 0.0 },
+                t_produksi_hari: if p_day > 0.0 { (epq / p_day * 100.0).round() / 100.0 } else { 0.0 },
+                t_siklus_hari: if d_day > 0.0 { (epq / d_day * 10.0).round() / 10.0 } else { 0.0 },
             });
         }
     }
@@ -931,7 +954,8 @@ pub fn run_analytics(store: &DatasetStore, params: &SimParams) -> DashboardPaylo
                 gr,
                 sr,
                 poh,
-                nr,
+                nr: nr.clone(),
+                por_receipt: nr,
                 por,
             });
         }
@@ -1076,6 +1100,18 @@ pub fn run_analytics(store: &DatasetStore, params: &SimParams) -> DashboardPaylo
         })
         .collect();
 
+    let wms_pillars = build_wms_pillars(store, &raw_policies, params);
+    let (vsm_streams, wc_loads, lean_wastes) = build_vsm_and_lean(store, &raw_policies, &mrp_items, &cost_cases);
+    let calendar_events = build_calendar_events(
+        store,
+        &raw_policies,
+        &epq_list,
+        &mrp_items,
+        &children,
+        &parents,
+        &src_map,
+    );
+
     DashboardPayload {
         data_dir: store.data_dir.clone(),
         params: params.clone(),
@@ -1110,6 +1146,11 @@ pub fn run_analytics(store: &DatasetStore, params: &SimParams) -> DashboardPaylo
         suppliers: store.ds10_list.clone(),
         lanes: store.ds11_list.clone(),
         cost_cases,
+        wms_pillars,
+        vsm_streams,
+        wc_loads,
+        lean_wastes,
+        calendar_events,
         datasets_meta,
     }
 }

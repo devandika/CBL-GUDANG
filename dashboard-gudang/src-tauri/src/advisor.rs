@@ -64,6 +64,17 @@ pub struct Item360Payload {
     pub forecast_2027_monthly: Vec<f64>,
     pub open_orders: Vec<OpenOrderRow>,
     pub mrp_detail: Option<MrpItemSummary>,
+    // EOQ / EPQ Trade-Off Curve (Materi Slide 17)
+    pub curve_mode_label: String,
+    pub curve_opt_q: f64,
+    pub curve_opt_cost_rp: f64,
+    pub curve_frek_thn: f64,
+    pub curve_siklus_hari: f64,
+    pub curve_imax_qty: f64,
+    pub curve_q: Vec<f64>,
+    pub curve_order_rp: Vec<f64>,
+    pub curve_hold_rp: Vec<f64>,
+    pub curve_total_rp: Vec<f64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -470,6 +481,38 @@ pub fn build_item_360(store: &DatasetStore, dash: &DashboardPayload, item_id: &s
         .cloned()
         .collect();
 
+    // Generate Slide-17 Trade-Off Curve points around Q* (21 points from 0.25*Q* to 2.25*Q*)
+    let (curve_mode_label, opt_q_ref, factor_ref, s_ref) = if has_epq {
+        let d_day = total_demand_2027 / p_hq.hari_kerja_thn.max(1.0);
+        let fac = (1.0 - d_day / it.laju_produksi_hari.max(1.0)).max(0.05);
+        let ss_wc = store.ds08.get(&it.wc_id).map(|w| w.biaya_setup_batch).unwrap_or(750_000.0) * dash.params.order_mult;
+        ("Kurva EPQ (Setup vs Simpan)".to_string(), q_epq_val.max(1.0), fac, ss_wc)
+    } else {
+        ("Kurva EOQ (Pesan vs Simpan)".to_string(), q_eoq.max(1.0), 1.0, s_for_eoq)
+    };
+    let mut curve_q = Vec::new();
+    let mut curve_order_rp = Vec::new();
+    let mut curve_hold_rp = Vec::new();
+    let mut curve_total_rp = Vec::new();
+    for step in 0..=20 {
+        let mult = 0.25 + (step as f64) * 0.10;
+        let qv = (opt_q_ref * mult).max(1.0).round();
+        if curve_q.last().copied() == Some(qv) {
+            continue;
+        }
+        let oc = (total_demand_2027 / qv) * s_ref;
+        let hc = (qv / 2.0) * factor_ref * c_std * h_rate;
+        curve_q.push(qv);
+        curve_order_rp.push(oc.round());
+        curve_hold_rp.push(hc.round());
+        curve_total_rp.push((oc + hc).round());
+    }
+    let curve_opt_cost_rp = ((total_demand_2027 / opt_q_ref) * s_ref + (opt_q_ref / 2.0) * factor_ref * c_std * h_rate).round();
+    let d_day_curve = total_demand_2027 / (if has_epq { p_hq.hari_kerja_thn } else { 360.0 }).max(1.0);
+    let curve_frek_thn = (total_demand_2027 / opt_q_ref * 10.0).round() / 10.0;
+    let curve_siklus_hari = if d_day_curve > 0.0 { (opt_q_ref / d_day_curve * 10.0).round() / 10.0 } else { 0.0 };
+    let curve_imax_qty = (opt_q_ref * factor_ref * 10.0).round() / 10.0;
+
     Ok(Item360Payload {
         item: it,
         sistem_hierarki: sistem_set,
@@ -489,6 +532,16 @@ pub fn build_item_360(store: &DatasetStore, dash: &DashboardPayload, item_id: &s
         forecast_2027_monthly,
         open_orders,
         mrp_detail,
+        curve_mode_label,
+        curve_opt_q: opt_q_ref,
+        curve_opt_cost_rp,
+        curve_frek_thn,
+        curve_siklus_hari,
+        curve_imax_qty,
+        curve_q,
+        curve_order_rp,
+        curve_hold_rp,
+        curve_total_rp,
     })
 }
 
